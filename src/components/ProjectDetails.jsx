@@ -39,6 +39,59 @@ function Pairs({ items }) {
   )
 }
 
+// Optional extra content at the end of a block: project.extra[blockId] = [{ title, text, head, rows, list, image }]
+// rows without `head` render as label / text pairs; with `head` as a table.
+function Extras({ items = [] }) {
+  return items.map((x) => (
+    <div key={x.title} className="mt-10">
+      <h3 className="mb-4 text-xl">{x.title}</h3>
+      {x.text && <p className="mb-4 max-w-[66ch] text-graphite">{x.text}</p>}
+      {x.rows && !x.head && <Pairs items={x.rows} />}
+      {x.rows && x.head && (
+        <div className="overflow-x-auto">
+          <table className="w-full border-b border-rule text-left">
+            <thead>
+              <tr>
+                {x.head.map((h) => (
+                  <th key={h} scope="col" className="border-t border-rule py-3 pr-6 align-top font-medium">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {x.rows.map((r) => (
+                <tr key={r.join('|')}>
+                  {r.map((c, i) => (
+                    <td key={i} className={`border-t border-rule py-3 pr-6 align-top ${i === 0 ? 'font-medium' : 'text-graphite'}`}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {x.list && (
+        <ul className="max-w-[66ch] list-disc space-y-2 pl-5 text-graphite marker:text-rule">
+          {x.list.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      {x.image && (
+        <figure>
+          <a href={x.image.src} target="_blank" rel="noreferrer" className="block border border-rule">
+            <img src={x.image.src} alt={x.image.alt} loading="lazy" className={`mx-auto w-full ${x.image.narrow ? 'max-w-md' : ''}`} />
+          </a>
+          {x.image.caption && <figcaption className="mt-3 text-[15px] text-graphite">{x.image.caption}</figcaption>}
+        </figure>
+      )}
+    </div>
+  ))
+}
+
 function ExtLink({ href, children }) {
   const external = /^https?:/.test(href)
   return (
@@ -50,7 +103,7 @@ function ExtLink({ href, children }) {
 }
 
 export default function ProjectDetails({ project: p, prev, next }) {
-  const { overview, architecture, impact, links } = p
+  const { overview, architecture, impact, links, extra = {} } = p
   useReveal(p.slug)
 
   return (
@@ -97,6 +150,7 @@ export default function ProjectDetails({ project: p, prev, next }) {
                   <li key={o}>{o}</li>
                 ))}
               </ul>
+              <Extras items={extra.overview} />
             </Block>
 
             <Block id="problem" title="The problem">
@@ -107,6 +161,7 @@ export default function ProjectDetails({ project: p, prev, next }) {
                   </p>
                 ))}
               </div>
+              <Extras items={extra.problem} />
             </Block>
 
             <Block id="architecture" title="How it is built">
@@ -120,10 +175,12 @@ export default function ProjectDetails({ project: p, prev, next }) {
 
               <h3 className="mb-4 mt-10 text-xl">Key decisions</h3>
               <Pairs items={architecture.decisions.map((d) => [d.title, d.detail])} />
+              <Extras items={extra.architecture} />
             </Block>
 
             <Block id="workflow" title="Workflow">
               <WorkflowDiagram steps={p.workflow} />
+              <Extras items={extra.workflow} />
             </Block>
 
             <Block id="impact" title="What changed">
@@ -166,6 +223,7 @@ export default function ProjectDetails({ project: p, prev, next }) {
                   ]}
                 />
               </div>
+              <Extras items={extra.impact} />
             </Block>
 
             <Block id="links" title="Links">

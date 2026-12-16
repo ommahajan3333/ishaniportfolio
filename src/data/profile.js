@@ -13,13 +13,14 @@ export const profile = {
   initials: 'IM',
   image: profileImage,
 
-  role: 'ML & People Analytics Analyst',
-  organisation: 'Bajaj Finserv, People Analytics & Reporting Team',
-  headline: 'I turn people data and repetitive workflows into decisions and automation.',
+  role: 'ML Engineer | Python Automation | Power BI | MBA in Business Analytics and Big Data',
+  organisation: 'Bajaj Finserv (People Analytics)',
+  headline: 'I turn data into decisions and ideas into intelligent solutions.',
 
   // Short intro shown on the landing page.
   intro:
-    'I build attrition prediction models, leadership dashboards and automation tools that help HR and business teams work faster and decide with better information. I hold an MBA in Business Analytics and a B.Tech in Biotechnology.',
+    'I build practical machine learning, analytics, and automation solutions to solve business challenges and improve operational efficiency. My approach combines analytical thinking with practical problem-solving: understanding the business challenge, identifying the right data and techniques, and building solutions that deliver measurable value.',
+  motto: 'Curious by nature. Analytical by approach. Always learning.',
 
   // ---------- Content of the Background section ----------
   panel: {

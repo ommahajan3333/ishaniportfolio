@@ -77,9 +77,9 @@ export default function Hero() {
       <div className="load-fade" style={{ animationDelay: '250ms' }}>
         <p className="mt-5 max-w-[30ch] font-serif text-[clamp(1.4rem,2.6vw,2rem)] leading-snug">{profile.headline}</p>
         <p className="mt-5 max-w-[62ch] text-graphite">{profile.intro}</p>
-        <p className="mt-5 font-medium">
-          {profile.role}, {profile.organisation}
-        </p>
+        <p className="mt-4 font-serif text-lg italic">{profile.motto}</p>
+        <p className="mt-5 font-medium">{profile.role}</p>
+        <p className="mt-1 text-graphite">{profile.organisation}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <button onClick={() => goTo('projects')} className="btn">
             See the work

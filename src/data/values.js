@@ -37,6 +37,12 @@ export const values = [
     text: 'I take responsibility for outcomes, collaborate openly, and learn what a problem demands. My path from biotechnology to business analytics to automation is proof of that habit.',
   },
   {
+    id: 'collaboration',
+    icon: 'users',
+    title: 'Stakeholder Collaboration',
+    text: 'I work with different stakeholders, from HR and business teams to leadership, to understand what they need and get the work done within the timeline.',
+  },
+  {
     id: 'impact',
     icon: 'target',
     title: 'Business Impact',
